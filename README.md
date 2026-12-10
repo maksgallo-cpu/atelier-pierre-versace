@@ -13,6 +13,10 @@ Site statique (HTML/CSS, aucun framework, aucune étape de build), prêt pour Ne
 
 Pendant la préview, le site est **non indexé** (en-tête `X-Robots-Tag: noindex` dans `netlify.toml`), pour éviter que Google indexe l'URL temporaire.
 
+## Mise à jour d'un site déjà en ligne
+
+Remplace tout le contenu du dépôt par celui de ce dossier (les anciennes images ont été renommées : supprime l'ancien dossier `assets/img/` avant de copier), puis pousse sur GitHub. Netlify redéploie automatiquement.
+
 ## Passage en production (vrai nom de domaine)
 
 - [ ] Netlify › *Domain management* : ajouter le domaine, DNS, HTTPS.
@@ -23,35 +27,26 @@ Pendant la préview, le site est **non indexé** (en-tête `X-Robots-Tag: noinde
 - [ ] Ajouter les liens des réseaux sociaux de l'atelier (champ `sameAs` des données structurées).
 - [ ] **Mentions légales et politique de confidentialité** : obligatoires en France (LCEN / RGPD), à créer avec les informations légales du client (raison sociale, SIRET, hébergeur, responsable de publication).
 
-## Remplacer les photos par les originaux
+## Photos
 
-Les photos actuelles sont extraites de la maquette (basse définition). Pour chaque ligne, fournir l'original HD ; je régénère les fichiers WebP aux bons formats (800 / 1600 / 2000 px).
+Toutes les photos sont les originaux fournis (version du 10 décembre 2026), placés selon le PDF « Site complet ».
 
-| Page | Fichier (préfixe dans `assets/img/`) |
-|---|---|
-| Accueil, hero gauche | `briquettes-terre-cuite-artisanale` |
-| Accueil, hero droite | `banquette-sol-terre-cuite-emaillee` |
-| Accueil, matière | `matiere-terre-cuite-brute` |
-| Accueil, applications | `comptoir-lave-emaillee-bordeaux-carreaux-verts` |
-| Accueil, sur-mesure | `bassin-terre-cuite-lave-emaillee-terrasse-mer` |
-| Accueil, savoir-faire | `artisan-atelier-ceramique-cagnes-sur-mer` |
-| Réalisations, hero | `realisation-bassin-terre-cuite-cote-d-azur` |
-| Réalisations | `salle-voutee-sol-tomettes-terre-cuite`, `la-colombe-d-or-saint-paul-de-vence`, `panneau-carreaux-emailles-bordeaux-flammes`, `mur-carreaux-relief-emailles-noirs` |
-| Applications, hero | `escalier-carreaux-emailles-rouges-arcades` |
-| Applications | `sol-carreaux-terre-cuite-diagonale`, `cuisine-ilot-lave-emaillee-bordeaux`, `salle-de-bain-douche-carreaux-bleus`, `mobilier-lave-emaillee-terrasse`, `carreaux-emailles-pieces-uniques-four` |
-| Matières, hero | `carreaux-ceramique-emaillee-jaune-miel` |
-| Matières | `terre-cuite-cabochon-peint-main`, `gres-relief-vert-pale`, `ceramique-emaillee-turquoise`, `pierre-de-lave-emaillee-noire` |
-| Couleurs, hero | `carreaux-emailles-degrades-bordeaux` |
-| Couleurs | `email-blanc-craquele`, `carreaux-emailles-ocre`, `carreaux-relief-vert-bouteille` |
-| Atelier, hero | `atelier-pierre-versace-artisan-moules` |
-| Atelier | `damier-carreaux-emailles-beige-brun`, `mains-artisan-carreaux-emailles`, `excellence-artisanale-carreaux-verts` |
-| Contact, merci, 404 | `carreaux-emailles-terre-cuite-relief` |
+Ces photos ont été reçues en petite taille et peuvent manquer de netteté sur grand écran. Les fichiers d'origine en haute définition amélioreraient le rendu :
+
+| Page | Photo | Taille reçue |
+|---|---|---|
+| Réalisations | La Colombe d'Or, Saint-Paul de Vence | 564 × 703 px |
+| Réalisations | Salle voûtée, tomettes | 597 × 810 px |
+| Applications | Salle de bain, carreaux bleus | 750 × 1125 px |
+| Applications | Escalier, carreaux arcades (hero) | 672 × 1098 px |
+| Matières | Terre cuite, Grès, Céramique émaillée, Lave émaillée | 580 à 930 px de large |
+| Réalisations / Accueil | Bassin en bord de mer | 1199 × 815 px |
 
 ## Contenu du dossier
 
 - `index.html`, `realisations/`, `applications/`, `matieres/`, `couleurs/`, `atelier/`, `contact/` : les 7 pages (URLs propres)
 - `merci/` : page de confirmation du formulaire (non indexée) · `404.html`
-- `assets/css/site.css` · `assets/js/main.js` (menu mobile) · `assets/fonts/` (Poppins et Montserrat auto-hébergées, sans Google Fonts : conforme RGPD) · `assets/img/` (WebP responsive, logos)
+- `assets/css/site.css` · `assets/js/main.js` (menu mobile) · `assets/fonts/` (Poppins et Montserrat auto-hébergées, sans Google Fonts : conforme RGPD) · `assets/img/` (WebP responsive aux noms descriptifs, logos)
 - SEO / AEO / GEO : `sitemap.xml`, `robots.txt` (moteurs IA autorisés), `llms.txt` (fiche de l'atelier pour les IA), données structurées schema.org sur chaque page (LocalBusiness, WebSite, WebPage, BreadcrumbList), balises Open Graph et image de partage `assets/img/og-atelier-pierre-versace.jpg`
 - `favicon.ico`, icônes, `site.webmanifest`
 - `netlify.toml` : en-têtes de sécurité, cache, noindex de préview
